@@ -1,31 +1,26 @@
 # NagriVanta
 
 <p align="center">
-  <img src="client/public/icon.svg" alt="NagriVanta logo" width="76" />
+  <img src="client/public/icon.svg" alt="NagriVanta logo" width="72" />
 </p>
 
 <h3 align="center">From pothole to proof of fix.</h3>
 
 <p align="center">
-  A civic issue reporting and resolution platform connecting residents with municipal teams.
+  An AI-assisted civic issue reporting and resolution platform for residents and municipal teams.
 </p>
 
 <p align="center">
-  <a href="https://github.com/naitik2043/NagriVanta/actions/workflows/ci.yml">
-    <img src="https://github.com/naitik2043/NagriVanta/actions/workflows/ci.yml/badge.svg?branch=main" alt="NagriVanta CI" />
-  </a>
-  <a href="https://github.com/naitik2043/NagriVanta/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/naitik2043/NagriVanta" alt="MIT License" />
-  </a>
+  <a href="https://github.com/naitik2043/NagriVanta/actions/workflows/ci.yml"><img src="https://github.com/naitik2043/NagriVanta/actions/workflows/ci.yml/badge.svg?branch=main" alt="NagriVanta CI" /></a>
+  <a href="https://github.com/naitik2043/NagriVanta/blob/main/LICENSE"><img src="https://img.shields.io/github/license/naitik2043/NagriVanta" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white" alt="Node.js 20+" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
-  <img src="https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white" alt="MongoDB and Mongoose" />
 </p>
 
 <p align="center">
-  <a href="https://nagrivanta-web-topaz.vercel.app/"><strong>Live Web App</strong></a> ·
-  <a href="https://nagrivanta-api-iota.vercel.app/api/docs"><strong>API Docs</strong></a> ·
-  <a href="docs/DEMO_GUIDE.md"><strong>Demo Guide</strong></a> ·
+  <a href="https://nagrivanta-web-topaz.vercel.app/"><strong>Live application</strong></a> ·
+  <a href="https://nagrivanta-api-iota.vercel.app/api/docs"><strong>API documentation</strong></a> ·
+  <a href="docs/DEMO_GUIDE.md"><strong>Demo guide</strong></a> ·
   <a href="docs/ARCHITECTURE.md"><strong>Architecture</strong></a>
 </p>
 
@@ -33,344 +28,207 @@
 
 ## Overview
 
-NagriVanta is an AI-assisted civic-tech platform for reporting, routing, tracking, and resolving everyday public-service issues. Residents can report potholes, garbage, water leaks, damaged streetlights, and blocked drains. Municipal teams can review incoming complaints, assign work to departments and officers, update case progress, and record resolution evidence.
+NagriVanta helps residents report civic problems such as potholes, waste accumulation, water leaks, damaged streetlights, and blocked drains. Municipal teams can review reports, assign work, update case status, and record resolution evidence. Residents can follow progress and see public, privacy-limited service metrics.
 
 The current pilot is configured for **Ghaziabad and Noida, Uttar Pradesh**.
 
 > **AI recommends. Rules validate. People decide.**
 >
-> Classification, priority scoring, duplicate matching, and evidence checks support the workflow. Authorised staff remain responsible for decisions.
+> Classification, priority scoring, duplicate matching, and evidence checks support staff workflows. Authorized staff remain responsible for decisions.
 
-## Product preview
+NagriVanta is an independent pilot project. It is **not an official government portal or an emergency-response service**. For emergencies in India, call **112**.
 
-The screenshot below is from the NagriVanta web application.
+## Product screenshots
 
-<p align="center">
-  <img src="docs/assets/nagrivanta-homepage.webp" alt="NagriVanta homepage showing the civic issue reporting landing page, map panel, navigation and risk alerts" width="100%" />
-</p>
+### Report an issue
 
 <p align="center">
-  <a href="https://nagrivanta-web-topaz.vercel.app/">Open the live application</a>
+  <img src="docs/preview/IssueReport.png" alt="Issue report form with category selection and map location" width="100%" />
 </p>
 
-## Live demo and developer links
+### Explore the public scorecard
 
-| Resource | Link |
-| --- | --- |
-| Web application | [NagriVanta Web](https://nagrivanta-web-topaz.vercel.app/) |
-| Backend API | [NagriVanta API](https://nagrivanta-api-iota.vercel.app/) |
-| Interactive Swagger docs | [API Documentation](https://nagrivanta-api-iota.vercel.app/api/docs) |
-| OpenAPI JSON | [API specification](https://nagrivanta-api-iota.vercel.app/api/openapi.json) |
-| Health endpoint | [API health](https://nagrivanta-api-iota.vercel.app/health) |
-| Open311 service catalogue | [Open311 services](https://nagrivanta-api-iota.vercel.app/open311/v2/services.json) |
+<p align="center">
+  <img src="docs/preview/PublicScorecard.png" alt="Public scorecard showing civic issue statistics and map visualizations" width="100%" />
+</p>
 
-These are the deployment URLs recorded for the project. Check the health endpoint and sign-in flow before a live presentation; a published URL does not guarantee current service or demo-account availability.
+## Features
 
-**Hosted demo login:** [Open the sign-in page](https://nagrivanta-web-topaz.vercel.app/login). The production environment has separately provisioned staff accounts. Their temporary passwords are not published here because they are private, may have been rotated, and must be distributed only to authorised demo participants. If a hosted login fails, request an admin-approved password reset. The local demo password below does not work on production.
+### Resident experience
+- Submit reports with a description, category, location, photos, and a short video.
+- Use English or Hindi, voice input, map search, or photo GPS metadata.
+- Receive a reference ID and follow the case timeline.
+- See nearby reports, add a “Me too” vote, and provide feedback on a resolution.
+- Queue supported reports for submission when connectivity returns.
 
-### Local demo IDs and password
+### Staff workflow
+- Review and route reports by city, department, and category.
+- Use explainable priority signals and duplicate suggestions.
+- Update case status, add notes, and attach resolution evidence.
+- Monitor workload, service deadlines, and overdue cases.
 
-Run the backend using `npm run demo` first. The local in-memory seed creates the following sample accounts. **The password for every account in this table is `Demo@12345`.**
+### Transparency and integrations
+- Browse public scorecards and aggregated open data.
+- Track a case using its reference ID.
+- Connect compatible systems through Open311 GeoReport v2 endpoints.
+- Inspect API routes and schemas through Swagger UI.
 
-| Role | Local demo login email | Password |
-| --- | --- | --- |
-| Administrator | `admin@nagrivanta.local` | `Demo@12345` |
-| Ghaziabad — PWD Officer | `pwd.officer@nagrivanta.local` | `Demo@12345` |
-| Ghaziabad — Sanitation Officer | `san.officer@nagrivanta.local` | `Demo@12345` |
-| Ghaziabad — Water Officer | `jal.officer@nagrivanta.local` | `Demo@12345` |
-| Ghaziabad — Electrical Officer | `ele.officer@nagrivanta.local` | `Demo@12345` |
-| Ghaziabad — Drainage Officer | `drn.officer@nagrivanta.local` | `Demo@12345` |
-| Noida — PWD Officer | `noida.pwd.officer@nagrivanta.local` | `Demo@12345` |
-| Noida — Sanitation Officer | `noida.san.officer@nagrivanta.local` | `Demo@12345` |
-| Noida — Water Officer | `noida.jal.officer@nagrivanta.local` | `Demo@12345` |
-| Noida — Electrical Officer | `noida.ele.officer@nagrivanta.local` | `Demo@12345` |
-| Noida — Drainage Officer | `noida.drn.officer@nagrivanta.local` | `Demo@12345` |
-| Citizen | `citizen1@nagrivanta.local` | `Demo@12345` |
-
-These are disposable **local-only** accounts backed by the in-memory demo database. They are recreated when the demo server starts and are not production credentials.
-
-NagriVanta is an independent civic-tech pilot, **not an official government portal or an emergency-response service**.
-
-## Key capabilities
-
-| Capability | What it provides |
-| --- | --- |
-| Resident reporting | Submit civic complaints with descriptions, location, photos, and short videos |
-| Multiple reporting channels | Web, mobile, voice-enabled input, AI assistant/chat, and Open311 integration |
-| AI-assisted triage | Local text classification, optional Gemini refinement, summaries, category and priority suggestions |
-| Explainable prioritisation | Rule-based priority factors such as safety risk, blocked access, health hazards, and community signals |
-| Smart department routing | Suggests the relevant city department and can assign to the least-loaded eligible officer |
-| Duplicate suggestions | Compares text, distance, category, and image similarity to highlight potentially related reports |
-| Role-based workflows | Separate permissions and work queues for citizens, officers, and administrators |
-| Case tracking | Reference IDs, status timeline, updates, notifications, and citizen feedback |
-| Resolution evidence | Supports after-photos and checks available image, timestamp, and location signals |
-| Auditability | Complaint history uses a SHA-256 hash chain with an integrity-check endpoint |
-| SLA monitoring | Department deadlines, overdue-case escalation, and scheduled retry/escalation job |
-| Maps and analytics | Map-based reporting, public scorecards, ward insights, and workload views |
-| Public data and integration | Privacy-limited tracking, aggregate open-data exports, and Open311 GeoReport v2 endpoints |
-| Accessible experience | English/Hindi interface, PWA support, and offline report queueing in supported clients |
-
-AI classification and evidence checks are assistance signals, not a substitute for human review or proof of municipal completion.
+AI classification and evidence checks are assistive signals. They do not prove that a municipal issue has been resolved.
 
 ## How it works
 
-### System architecture
-
 ```mermaid
-flowchart TB
-  RES["Resident / Staff"] --> WEB["React Web App"]
-  RES --> MOB["Expo Mobile App"]
-  PARTNER["Open311 Partner"] --> API["Node.js + Express API"]
-  WEB --> API
-  MOB --> API
-
-  API --> MW["Security, Auth, Validation"]
-  MW --> CTRL["Routes and Controllers"]
-  CTRL --> SVC["Domain Services"]
-  SVC --> DB[("MongoDB")]
-  SVC --> LOCAL["Local Classifier + Rules"]
-  SVC -. optional AI refinement .-> GEMINI["Google Gemini"]
-  SVC --> WF["Routing, SLA, History, Notifications"]
+flowchart LR
+  R[Resident] --> W[Web app]
+  R --> M[Mobile app]
+  W --> A[Express API]
+  M --> A
+  O[Open311 partner] --> A
+  A --> V[Validation and access control]
+  V --> S[Complaint services]
+  S --> D[(MongoDB)]
+  S --> L[Local classifier and rules]
+  S -. optional refinement .-> G[Google Gemini]
+  S --> H[Routing, history, notifications and SLA]
 ```
 
-### Typical complaint lifecycle
+A typical case moves from report submission through triage and department routing to staff review, resolution evidence, and resident feedback. The exact status transitions depend on the case and the user's role. See the [system architecture](docs/ARCHITECTURE.md) for details.
 
-```text
-Resident submits a complaint
-           |
-           v
-Validation, media checks and location handling
-           |
-           v
-Complaint saved with a reference ID
-           |
-           v
-Local triage + explainable priority score
-           |
-           v
-Department suggestion / eligible officer assignment
-           |
-           v
-Admin review and officer processing
-           |
-           v
-In progress -> Resolved -> Closed
-           |
-           v
-Evidence, audit history and resident feedback
-```
+## Technology
 
-The exact state transitions depend on the current status and the user's role. For the detailed state machine and service responsibilities, see [System Architecture](docs/ARCHITECTURE.md).
-
-## Technology stack
-
-| Layer | Technologies |
+| Area | Stack |
 | --- | --- |
-| Web frontend | React 19, Vite, Tailwind CSS |
-| Backend | Node.js 20+, Express 5 |
-| Database | MongoDB, Mongoose |
+| Web | React 19, Vite, Tailwind CSS |
 | Mobile | Expo, React Native |
+| API | Node.js 20+, Express 5 |
+| Database | MongoDB, Mongoose |
 | Authentication | JWT, bcryptjs |
-| Validation and API security | Zod, Helmet, CORS, express-rate-limit |
-| AI and classification | Local Naive Bayes classifier, deterministic rules, optional Google Gemini |
-| Maps and visualisation | Leaflet, React Leaflet, Recharts |
-| API documentation | OpenAPI 3.1, Swagger UI |
-| Testing | Node.js test runner, Supertest, mongodb-memory-server |
-| Deployment | Vercel |
-| CI | GitHub Actions |
+| Validation and security | Zod, Helmet, CORS, express-rate-limit |
+| Triage | Local Naive Bayes classifier, deterministic rules, optional Google Gemini |
+| Maps and charts | Leaflet, React Leaflet, Recharts |
+| API reference | OpenAPI 3.1, Swagger UI |
+| Hosting and CI | Vercel, GitHub Actions |
 
-## Repository structure
+## Repository layout
 
 ```text
-NagriVanta/
-├── client/                     # React + Vite web application
-│   ├── public/                 # App icon, PWA manifest and service worker
-│   └── src/
-│       ├── components/         # Shared UI, maps, charts and assistant
-│       ├── context/            # Auth, preferences and theme contexts
-│       ├── hooks/              # Reusable hooks
-│       ├── pages/              # Web application pages
-│       └── services/           # API client and frontend services
-│
-├── mobile/                     # Expo / React Native app
-│   └── src/
-│       ├── app/                # Mobile screens and navigation
-│       ├── components/         # Reusable mobile UI
-│       └── lib/                # API, auth, preferences and offline outbox
-│
-├── server/                     # Express backend
-│   ├── api/                    # Vercel serverless entry
-│   ├── scripts/                # Demo, seed, evaluation and training scripts
-│   ├── src/
-│   │   ├── config/             # Environment, database, security and OpenAPI
-│   │   ├── controllers/        # HTTP handlers
-│   │   ├── middleware/         # Auth, errors and media uploads
-│   │   ├── models/             # Mongoose models
-│   │   ├── routes/             # API route definitions
-│   │   ├── services/           # Business logic, AI, routing and workflow
-│   │   └── validators/         # Zod request schemas
-│   └── tests/                  # API, unit and security tests
-│
-├── data/                       # Synthetic and evaluation datasets
-├── docs/
-│   ├── assets/                 # README product screenshots
-│   ├── ARCHITECTURE.md         # Backend and system design
-│   ├── API_DOCUMENTATION.md    # Route and API reference
-│   ├── LOCAL_SETUP.md          # Detailed local setup and troubleshooting
-│   ├── DEMO_GUIDE.md           # End-to-end presentation guide
-│   ├── DEPLOYMENT.md           # Vercel deployment instructions
-│   └── NagriVanta-User-Guide.pdf
-└── .github/workflows/          # CI workflow
+client/                 React + Vite web application
+mobile/                 Expo / React Native application
+server/                 Express API, domain services, models and tests
+data/                   Synthetic and evaluation datasets
+docs/                   Architecture, setup, deployment and user guides
+docs/preview/           README screenshots
+.github/workflows/      Continuous integration
 ```
 
-## Run locally
+## Run the local demo
 
-### Prerequisites
+### Requirements
+- Node.js 20 or newer
+- npm
+- Internet access on the first run so the in-memory MongoDB binary can be downloaded
 
-- Node.js **20 or newer** (CI currently uses Node.js 22).
-- npm and Git.
-- Internet access for package installation and the first in-memory MongoDB binary download.
-- MongoDB Community Server or Atlas only for persistent local development.
+The demo uses a temporary in-memory database. No MongoDB account or Gemini API key is required.
 
-### Recommended: zero-setup local demo
-
-The backend provides a dedicated demo command. It starts a temporary in-memory MongoDB instance, creates sample departments, users and complaints, then starts the Express API. No MongoDB installation, Atlas account, or Gemini key is needed for this mode.
-
-**Terminal 1 — Backend**
+**Terminal 1 — API**
 
 ```bash
-git clone https://github.com/naitik2043/NagriVanta.git
-cd NagriVanta/server
-npm install
+cd server
+npm ci
 npm run demo
 ```
 
-Keep this terminal running. On the first launch, `mongodb-memory-server` may download a MongoDB binary.
-
-**Terminal 2 — Web client**
+**Terminal 2 — web app**
 
 ```bash
-cd NagriVanta/client
-npm install
+cd client
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173/).
 
-**Local demo login**
+### Local demo accounts
 
-```text
-Admin:    admin@nagrivanta.local
-Citizen:  citizen1@nagrivanta.local
-Password: Demo@12345
-```
+Start the backend with <code>npm run demo</code> first.
 
-Additional department officer accounts are listed in the [Local Setup guide](docs/LOCAL_SETUP.md#local-demo-accounts).
+| Role | Email | Password |
+| --- | --- | --- |
+| Administrator | <code>admin@nagrivanta.local</code> | <code>Demo@12345</code> |
+| Citizen | <code>citizen1@nagrivanta.local</code> | <code>Demo@12345</code> |
 
-> **Demo data is temporary.** Stopping the backend removes the in-memory database. Restarting `npm run demo` creates a fresh dataset. Do not run the persistent seed script against production or a shared database.
+These accounts and their data are for the local demo only. Additional officer accounts are listed in the [local setup guide](docs/LOCAL_SETUP.md#local-demo-accounts). Production staff credentials are provisioned separately and must not be published here.
+
+> The in-memory database is reset when the demo server stops. Do not run the persistent seed script against production or a shared database.
 
 ### Persistent local development
 
-For data that should survive server restarts, configure MongoDB and the backend environment file:
+For data that survives restarts, configure MongoDB and create <code>server/.env</code> from <code>server/.env.example</code>. At minimum, set <code>MONGODB_URI</code>, a strong <code>JWT_SECRET</code>, and the required local <code>CORS_ORIGINS</code>. Then run <code>npm run dev</code> from <code>server</code>.
 
-```bash
-cd server
-npm install
-```
+See the [local setup guide](docs/LOCAL_SETUP.md) for platform-specific instructions, mobile networking, environment variables, and troubleshooting.
 
-Copy `server/.env.example` to `server/.env`, then configure at least:
+## API and deployment
 
-```env
-PORT=5000
-NODE_ENV=development
-MONGODB_URI=mongodb://127.0.0.1:27017/nagrivanta
-JWT_SECRET=replace-with-a-long-random-string
-CORS_ORIGINS=http://localhost:5173,http://localhost:8081
-```
+The application API is mounted under <code>/api/v1</code>. Open311 GeoReport v2 endpoints are available under <code>/open311/v2</code>.
 
-Then start the backend:
-
-```bash
-npm run dev
-```
-
-See [Local Development Setup](docs/LOCAL_SETUP.md) for Windows/macOS/Linux commands, mobile networking, optional Gemini configuration, and troubleshooting.
-
-## Backend API overview
-
-The application API is mounted under `/api/v1`.
-
-| Area | Example endpoints |
+| Resource | Link |
 | --- | --- |
-| Authentication | `POST /auth/register`, `POST /auth/login`, `GET /auth/me` |
-| Public information | `GET /public/scorecard`, `GET /public/risk-alerts`, `GET /public/track/:ref` |
-| Profile | `GET /profile`, `PATCH /profile`, `POST /profile/password` |
-| Complaints | `POST /complaints`, `GET /complaints/mine`, `GET /complaints/:id` |
-| Workflow | `PATCH /complaints/:id/status`, `PATCH /complaints/:id/assign`, `POST /complaints/:id/notes` |
-| Assistant | `POST /assistant/chat` |
-| Administration | `GET /admin/analytics`, `GET /admin/workload`, `POST /admin/users` |
-| Notifications | `GET /notifications`, `PATCH /notifications/:id/read` |
+| Live web application | [NagriVanta Web](https://nagrivanta-web-topaz.vercel.app/) |
+| Backend API | [NagriVanta API](https://nagrivanta-api-iota.vercel.app/) |
+| Swagger UI | [Interactive API docs](https://nagrivanta-api-iota.vercel.app/api/docs) |
+| OpenAPI JSON | [API specification](https://nagrivanta-api-iota.vercel.app/api/openapi.json) |
+| Health | [API health endpoint](https://nagrivanta-api-iota.vercel.app/health) |
 
-Open311 GeoReport v2-compatible endpoints are mounted at `/open311/v2`.
-
-For methods, access requirements, payload examples, and the complete route catalogue, see [API Documentation](docs/API_DOCUMENTATION.md) or open the [interactive Swagger UI](https://nagrivanta-api-iota.vercel.app/api/docs).
+These are the deployment URLs recorded for the project. A published URL does not guarantee that the service or demo accounts are currently available. Check health and sign-in before a presentation. See the [deployment guide](docs/DEPLOYMENT.md) for configuration and production verification.
 
 ## Documentation
 
 | Guide | Description |
 | --- | --- |
-| [System Architecture](docs/ARCHITECTURE.md) | Application boundaries, authentication, AI triage, routing, status workflow, audit and data models |
-| [API Documentation](docs/API_DOCUMENTATION.md) | Endpoints, roles, request examples, responses and errors |
-| [Local Setup](docs/LOCAL_SETUP.md) | Full setup for quick demo, persistent backend, web, mobile and troubleshooting |
-| [Demo Walkthrough](docs/DEMO_GUIDE.md) | Step-by-step resident, admin and officer presentation flow |
-| [Deployment Guide](docs/DEPLOYMENT.md) | Vercel project configuration, environment variables and production verification |
-| [User Guide](docs/NagriVanta-User-Guide.pdf) | User-facing application guidance |
+| [System architecture](docs/ARCHITECTURE.md) | Application boundaries, authentication, triage, routing, workflow, audit history, and data models |
+| [API documentation](docs/API_DOCUMENTATION.md) | Endpoints, roles, requests, responses, and errors |
+| [Local setup](docs/LOCAL_SETUP.md) | Demo, persistent development, mobile networking, and troubleshooting |
+| [Demo walkthrough](docs/DEMO_GUIDE.md) | Resident, administrator, and officer presentation flows |
+| [Deployment guide](docs/DEPLOYMENT.md) | Vercel configuration, environment variables, and verification |
+| [User guide](docs/NagriVanta-User-Guide.pdf) | User-facing application instructions |
 
-## Development and quality checks
+## Quality checks
 
-Backend tests:
+Run checks from each application directory.
 
 ```bash
+# Backend tests
 cd server
 npm ci
 npm test
-```
 
-Frontend lint and production build:
-
-```bash
-cd client
+# Web lint and production build
+cd ../client
 npm ci
 npm run lint
 npm run build
-```
 
-Mobile web export:
-
-```bash
-cd mobile
+# Mobile web export
+cd ../mobile
 npm ci
 npx expo export --platform web
 ```
 
-The GitHub Actions workflow runs frontend lint/build, backend tests, and mobile web export on pushes and pull requests targeting `main`. Check the live [CI workflow](https://github.com/naitik2043/NagriVanta/actions/workflows/ci.yml) for its current status.
+GitHub Actions runs the web lint/build, backend tests, and mobile web export on pushes and pull requests targeting <code>main</code>. See the [CI workflow](https://github.com/naitik2043/NagriVanta/actions/workflows/ci.yml) for its current status.
 
 ## Security and responsible use
 
-- Keep real credentials in ignored local environment files or the hosting provider's secret store.
-- Never commit API keys, JWT/cron secrets, MongoDB connection strings/passwords, hosted staff passwords, private preview URLs, or deployment identifiers.
-- Rotate any credential exposed in chat, logs, screenshots, commits, or other public locations.
-- **Never run `npm run seed` against production or a shared database.** It deletes the NagriVanta collections in the configured database before inserting sample data.
-- Use synthetic or explicitly authorised data for demos and tests.
-- Public tracking and aggregate data views are designed to avoid exposing reporter contact details. Do not submit unnecessary personal information.
-- AI suggestions and evidence checks can be wrong and must be reviewed by authorised staff.
-- Do not use NagriVanta to report emergency incidents. Contact the appropriate local emergency service.
+- Keep credentials in ignored local environment files or the hosting provider's secret store.
+- Never commit API keys, JWT or cron secrets, database connection strings, production passwords, or private deployment details.
+- Use synthetic or explicitly authorized data in demos and tests.
+- Never run <code>npm run seed</code> against production or a shared database; it deletes NagriVanta collections before inserting sample data.
+- Avoid including unnecessary personal information in reports. Public views are designed to omit reporter contact details.
+- Review AI suggestions and evidence checks; they can be wrong.
+- Do not use the platform to report emergencies.
 
 ## Contributing
 
-Contributions are welcome. Please open an issue or pull request with context about the proposed change, keep changes focused, add or update tests where appropriate, and run the relevant checks before submitting.
-
-Do not include private resident information, production credentials, database dumps, or confidential operational logs in issues, commits, screenshots, or pull requests.
+Contributions are welcome. Open an issue or pull request with context, keep changes focused, and update relevant tests and documentation. Do not include private resident information, credentials, database dumps, or confidential operational logs in issues, commits, screenshots, or pull requests.
 
 ---
 
